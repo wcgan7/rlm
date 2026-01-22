@@ -115,7 +115,48 @@ export PRIME_API_KEY=...
 
 
 ### Model Providers
-We currently support most major clients (OpenAI, Anthropic), as well as the router platforms (OpenRouter, Portkey, LiteLLM). For local models, we recommend using vLLM (which interfaces with the [OpenAI client](https://github.com/alexzhang13/rlm/blob/main/rlm/clients/openai.py)). To view or add support for more clients, start by looking at [`rlm/clients/`](https://github.com/alexzhang13/rlm/tree/main/rlm/clients).
+
+#### Ollama (Local LLMs)
+[Ollama](https://ollama.com) enables running LLMs locally with an OpenAI-compatible API. First, install and start Ollama:
+
+```bash
+# Install Ollama (macOS/Linux)
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Pull a model
+ollama pull llama3.2
+
+# Ollama server starts automatically, or run:
+ollama serve
+```
+
+Use Ollama with RLM:
+```python
+from rlm import RLM
+
+rlm = RLM(
+    backend="ollama",
+    backend_kwargs={
+        "model_name": "llama3.2",
+        # Optional: custom base_url if not using default localhost:11434
+        # "base_url": "http://custom-host:11434/v1"
+    },
+    verbose=True,
+)
+
+response = rlm.completion("What is recursion?")
+print(response.response)
+```
+
+Popular Ollama models:
+- `llama3.2` - Meta's Llama 3.2 (3B, 8B variants)
+- `mistral` - Mistral 7B
+- `codellama` - Code-specialized Llama
+- `gemma3` - Google's Gemma models
+
+See the [Ollama library](https://ollama.com/library) for all available models.
+
+We currently support most major clients (OpenAI, Anthropic), router platforms (OpenRouter, Portkey, LiteLLM), and local model servers (vLLM, Ollama). To view or add support for more clients, start by looking at [`rlm/clients/`](https://github.com/alexzhang13/rlm/tree/main/rlm/clients).
 
 ## Relevant Reading
 * **[Dec '25]** [Recursive Language Models arXiv](https://arxiv.org/abs/2512.24601)
